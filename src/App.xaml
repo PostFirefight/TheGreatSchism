@@ -1,0 +1,189 @@
+<Application x:Class="TheGreatSchism.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Application.Resources>
+    <!-- Greenish charcoal with a gold visor accent -->
+    <SolidColorBrush x:Key="Bg" Color="#14191A"/>
+    <SolidColorBrush x:Key="Panel" Color="#1C2323"/>
+    <!-- Translucent panels that let the key art show through -->
+    <SolidColorBrush x:Key="Glass" Color="#C8121819"/>
+    <SolidColorBrush x:Key="GlassHover" Color="#E0222C2C"/>
+    <SolidColorBrush x:Key="GlassPressed" Color="#EE141A1B"/>
+    <SolidColorBrush x:Key="PanelHover" Color="#253030"/>
+    <SolidColorBrush x:Key="Line" Color="#66607370"/>
+    <SolidColorBrush x:Key="Text" Color="#EEF1EC"/>
+    <SolidColorBrush x:Key="Muted" Color="#B4BEBA"/>
+    <SolidColorBrush x:Key="Gold" Color="#F0AE45"/>
+    <SolidColorBrush x:Key="Good" Color="#8FCB6B"/>
+    <SolidColorBrush x:Key="Bad" Color="#F0806A"/>
+    <SolidColorBrush x:Key="Idle" Color="#8A9894"/>
+    <SolidColorBrush x:Key="OnGold" Color="#1D1505"/>
+    <FontFamily x:Key="Display">Bahnschrift, Segoe UI</FontFamily>
+    <FontFamily x:Key="Glyphs">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+
+    <Style x:Key="Focus">
+      <Setter Property="Control.Template">
+        <Setter.Value>
+          <ControlTemplate>
+            <Rectangle Margin="-4" RadiusX="13" RadiusY="13" StrokeThickness="2" Stroke="{StaticResource Text}"/>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="FocusSmall">
+      <Setter Property="Control.Template">
+        <Setter.Value>
+          <ControlTemplate>
+            <Rectangle Margin="1" RadiusX="4" RadiusY="4" StrokeThickness="2" Stroke="{StaticResource Text}"/>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Main button -->
+    <Style x:Key="PrimaryButton" TargetType="Button">
+      <Setter Property="Foreground" Value="{StaticResource OnGold}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Grid>
+              <Border x:Name="face" CornerRadius="10">
+                <Border.Background>
+                  <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#F7C566" Offset="0"/>
+                    <GradientStop Color="#E8972F" Offset="1"/>
+                  </LinearGradientBrush>
+                </Border.Background>
+              </Border>
+              <Border x:Name="tint" CornerRadius="10" Background="White" Opacity="0"/>
+              <ContentPresenter Margin="20,14"/>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="tint" Property="Opacity" Value="0.18"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="tint" Property="Background" Value="Black"/>
+                <Setter TargetName="tint" Property="Opacity" Value="0.12"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="face" Property="Background" Value="{StaticResource GlassHover}"/>
+                <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Mode buttons: Tag="on" marks the current mode -->
+    <Style x:Key="ModeButton" TargetType="Button">
+      <Setter Property="Foreground" Value="{StaticResource Text}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="face" CornerRadius="10" Background="{StaticResource Glass}"
+                    BorderBrush="{StaticResource Line}" BorderThickness="1.5">
+              <Grid Margin="16,12,12,13">
+                <ContentPresenter x:Name="body"/>
+                <TextBlock x:Name="check" Text="&#xE73E;" FontFamily="{StaticResource Glyphs}" FontSize="14"
+                           Foreground="{StaticResource Gold}" HorizontalAlignment="Right" VerticalAlignment="Top"
+                           Margin="0,3,2,0" Visibility="Collapsed"/>
+              </Grid>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="face" Property="Background" Value="{StaticResource GlassHover}"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="face" Property="Background" Value="{StaticResource GlassPressed}"/>
+              </Trigger>
+              <Trigger Property="Tag" Value="on">
+                <Setter TargetName="face" Property="BorderBrush" Value="{StaticResource Gold}"/>
+                <Setter TargetName="check" Property="Visibility" Value="Visible"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="body" Property="Opacity" Value="0.55"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Dialog buttons -->
+    <Style x:Key="DialogButton" TargetType="Button">
+      <Setter Property="Foreground" Value="{StaticResource Text}"/>
+      <Setter Property="Background" Value="{StaticResource PanelHover}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="face" CornerRadius="8" Background="{TemplateBinding Background}">
+              <ContentPresenter Margin="18,9" HorizontalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="face" Property="Opacity" Value="0.86"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Text link -->
+    <Style x:Key="LinkButton" TargetType="Button">
+      <Setter Property="Foreground" Value="{StaticResource Gold}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource FocusSmall}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border Background="Transparent" Padding="6,4">
+              <TextBlock x:Name="t" Text="{TemplateBinding Content}"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="t" Property="TextDecorations" Value="Underline"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Foreground" Value="{StaticResource Idle}"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Minimize / close -->
+    <Style x:Key="CaptionButton" TargetType="Button">
+      <Setter Property="Width" Value="46"/>
+      <Setter Property="Foreground" Value="{StaticResource Text}"/>
+      <Setter Property="FontFamily" Value="{StaticResource Glyphs}"/>
+      <Setter Property="FontSize" Value="10"/>
+      <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource FocusSmall}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="face" Background="Transparent">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="face" Property="Background" Value="{StaticResource GlassHover}"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Application.Resources>
+</Application>

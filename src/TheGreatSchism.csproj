@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <LangVersion>8.0</LangVersion>
+    <RootNamespace>TheGreatSchism</RootNamespace>
+    <AssemblyName>TheGreatSchism</AssemblyName>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Prefer32Bit>false</Prefer32Bit>
+    <!-- A single .exe that runs on the .NET Framework 4.8 already included in Windows. -->
+    <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
+    <GenerateSupportedRuntime>false</GenerateSupportedRuntime>
+  </PropertyGroup>
+  <!-- Shown in Properties > Details -->
+  <PropertyGroup>
+    <Version>1.0.4</Version>
+    <AssemblyVersion>1.0.4.0</AssemblyVersion>
+    <FileVersion>1.0.4.0</FileVersion>
+    <Company>PostFirefight</Company>
+    <Authors>PostFirefight</Authors>
+    <Product>The Great Schism</Product>
+    <AssemblyTitle>The Great Schism</AssemblyTitle>
+    <Description>Unofficial offline mod launcher for Halo: Campaign Evolved</Description>
+    <Copyright>PostFirefight 2026. Unofficial tool.</Copyright>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+  <!-- Reproducible build with no local paths inside -->
+  <PropertyGroup>
+    <Deterministic>true</Deterministic>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <Optimize>true</Optimize>
+    <PathMap>$(MSBuildProjectDirectory)=/src</PathMap>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="Assets\background.jpg" />
+    <Resource Include="Assets\emblem.png" />
+    <Resource Include="Assets\crest.png" />
+  </ItemGroup>
+  <!-- Test build only: different game process name and settings folder, so the tests
+       can never touch the real game. The published .exe is not affected. -->
+  <PropertyGroup Condition="'$(E2E)' == 'true'">
+    <DefineConstants>$(DefineConstants);E2E</DefineConstants>
+    <AssemblyName>TheGreatSchism-E2E</AssemblyName>
+  </PropertyGroup>
+</Project>
